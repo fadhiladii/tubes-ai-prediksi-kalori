@@ -1,1 +1,12 @@
-
+.agents/
+.vscode/
+.venv/
+venv/
+.env
+.env.*
+.streamlit/secrets.toml
+__pycache__/
+*.pyc
+*.pkl
+data/caloriepredict_clean.csv
+results/test_predictions.csv
