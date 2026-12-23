@@ -1,31 +1,102 @@
-# CaloriePredict · TK 4804
+# CaloriePredict
 
-Tugas Besar Kecerdasan Buatan, semester ganjil 2026/2027. Aplikasi Streamlit mengestimasi kalori per sesi olahraga dengan regresi linear berganda.
+Tugas Besar Kecerdasan Buatan TK-48-04  
+Semester Ganjil 2026/2027  
+S1 Teknik Komputer, Telkom University
 
-## Data dan metode
+## Deskripsi
 
-Sumber menurut catatan kelompok: Kaggle, fmendes-DAT263x-demos. Gunakan data/exercise.csv dan data/calories.csv. Kedua tabel digabung satu-ke-satu melalui User_ID. ID tidak masuk model. Gender dikodekan perempuan 0 dan laki-laki 1.
+CaloriePredict merupakan aplikasi berbasis web untuk memprediksi jumlah kalori yang terbakar selama berolahraga menggunakan algoritma Regresi Linear Berganda. Prediksi dilakukan berdasarkan jenis kelamin, usia, tinggi badan, berat badan, durasi olahraga, detak jantung, dan suhu tubuh.
 
-Dari 15.000 sesi, 12.000 untuk pelatihan dan 3.000 untuk pengujian. Profil identik berada dalam kelompok yang sama. Validasi silang GroupKFold 5 bagian membandingkan A (gender, usia, tinggi, berat, durasi, detak jantung, suhu tubuh), B (durasi, detak jantung, suhu tubuh) dan C (durasi). Model dengan MAE rata-rata terendah dipilih. Model A menang pada data ini. Lihat results/cv_summary.csv untuk hasil sesuai lingkungan pemrosesan.
+Aplikasi dikembangkan menggunakan Python dan Streamlit.
 
-## Menjalankan dari direktori utama di Windows
+**Link aplikasi:** [CaloriePredict](https://caloriepredict-ai.streamlit.app)
 
-```powershell
+## Dataset
+
+Dataset yang digunakan berasal dari Kaggle (fmendes-DAT263x-demos), terdiri dari dua file:
+
+- `exercise.csv` berisi data pengguna dan aktivitas olahraga.
+- `calories.csv` berisi jumlah kalori yang terbakar.
+
+Kedua dataset digabungkan berdasarkan `User_ID` dengan total 15.000 sampel. Data dibagi menjadi 80% data latih dan 20% data uji.
+
+## Metode
+
+Tahapan pengerjaan meliputi:
+
+1. Pengumpulan dan preprocessing dataset.
+2. Exploratory Data Analysis (EDA).
+3. Pelatihan model Regresi Linear.
+4. Validasi menggunakan 5-Fold Cross Validation.
+5. Evaluasi menggunakan MAE, RMSE, dan R².
+6. Implementasi aplikasi menggunakan Streamlit.
+
+## Hasil Pengujian
+
+Pengujian dilakukan dengan membandingkan tiga konfigurasi model berdasarkan jumlah fitur yang digunakan.
+
+| Model | Fitur |
+|---|---|
+| A | Seluruh fitur (7 variabel) |
+| B | Durasi olahraga, detak jantung, dan suhu tubuh |
+| C | Durasi olahraga |
+
+Berdasarkan hasil validasi silang, Model A dipilih karena memiliki rata-rata MAE terendah.
+
+Hasil evaluasi Model A terhadap 3.000 data uji:
+
+| Metrik | Hasil |
+|---|---:|
+| MAE | 8,5397 kcal |
+| RMSE | 11,6333 kcal |
+| R² | 0,9662 |
+
+Model masih memiliki keterbatasan dalam memprediksi aktivitas olahraga berdurasi pendek. Sebanyak 149 data uji menghasilkan prediksi negatif yang kemudian ditandai sebagai hasil tidak valid pada aplikasi.
+
+## Struktur Proyek
+
+```text
+├── data/
+│   ├── calories.csv
+│   └── exercise.csv
+├── results/
+├── src/
+│   ├── preprocessing.py
+│   ├── eda.py
+│   ├── training.py
+│   └── evaluation.py
+├── dashboard.py
+├── requirements.txt
+└── README.md
+```
+
+## Cara Menjalankan Aplikasi
+
+Clone repository:
+
+```bash
+git clone https://github.com/fadhiladii/tubes-ai-prediksi-kalori.git
+cd tubes-ai-prediksi-kalori
+```
+
+Install library yang dibutuhkan:
+
+```bash
 py -m pip install -r requirements.txt
+```
+
+Jalankan aplikasi:
+
+```bash
 py -m streamlit run dashboard.py
 ```
 
-Dashboard membaca hasil yang disertakan. Untuk mereproduksi analisis, jalankan secara berurutan sebelum membuka dashboard:
+Untuk melakukan pengolahan dataset dan pelatihan model ulang, jalankan perintah berikut secara berurutan:
 
-```powershell
+```bash
 py src/preprocessing.py
 py src/eda.py
 py src/training.py
 py src/evaluation.py
 ```
-
-Pelatihan menyimpan model lokal dan mengekspor koefisien ke results/model.json. Evaluasi membaca pickle lokal hasil pelatihan sendiri. Dashboard memakai JSON, statistik agregat dan grafik. File hasil prediksi per sesi dan pickle tidak perlu masuk Git. Untuk Streamlit Community Cloud pilih dashboard.py di akar repository.
-
-## Hasil uji
-
-MAE 8,5397 kcal, RMSE 11,6333 kcal, R² 0,9662. Prediksi konstan berdasarkan rata-rata latih memberikan MAE 54,0862 kcal. Pola residual melengkung menunjukkan keterbatasan model linear. Sebanyak 149 prediksi negatif terjadi pada sesi berdurasi 1–7 menit. Metrik memakai nilai mentah. Aplikasi menandai hasil negatif sebagai tidak valid. Gunakan untuk demonstrasi akademik.
