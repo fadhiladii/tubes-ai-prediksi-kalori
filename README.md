@@ -1,8 +1,6 @@
 # CaloriePredict
 
-Tugas Besar Kecerdasan Buatan TK-48-04  
-Semester Ganjil 2026/2027  
-S1 Teknik Komputer, Telkom University
+Tugas Besar Kecerdasan Buatan, semester ganjil 2026/2027. Aplikasi Streamlit mengestimasi kalori per sesi olahraga dengan regresi linear berganda.
 
 ## Deskripsi
 
