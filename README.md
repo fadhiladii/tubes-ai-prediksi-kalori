@@ -32,15 +32,9 @@ Tahapan pengerjaan meliputi:
 
 ## Hasil Pengujian
 
-Pengujian dilakukan dengan membandingkan tiga konfigurasi model berdasarkan jumlah fitur yang digunakan.
+Model A menggunakan tujuh fitur dalam satuan asli. Validasi silang GroupKFold membagi 12.000 sesi latih menjadi lima lipatan dengan menjaga profil identik dalam lipatan yang sama. Rata-rata MAE mencapai 8,2904 kkal, RMSE 11,2401 kkal dan R² 0,9674. Hasil per lipatan ada di `results/cv_folds.csv` dan `results/cv_model_a.png`.
 
-| Model | Fitur |
-|---|---|
-| A | Seluruh fitur (7 variabel) |
-| B | Durasi olahraga, detak jantung, dan suhu tubuh |
-| C | Durasi olahraga |
-
-Berdasarkan hasil validasi silang, Model A dipilih karena memiliki rata-rata MAE terendah.
+Setelah validasi, Model A dilatih pada seluruh data latih. Dashboard memakai koefisien dari `results/model.json`. Rata-rata kalori data latih menjadi pembanding konstan untuk evaluasi akhir.
 
 Hasil evaluasi Model A terhadap 3.000 data uji:
 

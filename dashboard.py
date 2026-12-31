@@ -96,9 +96,11 @@ def main():
         if (R/"test_diagnostics.png").exists():
             st.image(str(R/"test_diagnostics.png"))
         st.caption("Residual = aktual dikurangi prediksi. Pola U menunjukkan model cenderung meremehkan nilai di kedua ujung rentang prediksi.")
-        st.subheader("Validasi silang 5 fold pada data latih")
+        st.subheader("Model A · Validasi silang lima lipatan")
         st.dataframe(pd.read_csv(R/"cv_summary.csv").set_index("Model").round(4))
-        st.caption("A: seluruh fitur · B: durasi, detak jantung dan suhu · C: durasi saja")
+        st.caption("Rata-rata lima lipatan pada data latih. Profil identik selalu berada dalam lipatan yang sama.")
+        if (R / "cv_model_a.png").exists():
+            st.image(str(R / "cv_model_a.png"))
     with explore:
         plots = {"Korelasi":"heatmap","Hubungan fitur":"scatter_plot","Distribusi":"histogram","Pencilan":"boxplot","Korelasi dengan kalori":"feature_correlation"}
         key = st.selectbox("Grafik data latih",list(plots))
