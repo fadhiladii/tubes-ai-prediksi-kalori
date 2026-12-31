@@ -85,7 +85,7 @@ def main():
                 st.dataframe(pd.DataFrame({"Input":x,"Koefisien":coef,"Hasil kali":x*coef}).round(4))
                 st.caption("Gender dikodekan 0 untuk perempuan dan 1 untuk laki-laki. Koefisien tidak menunjukkan sebab-akibat.")
                 st.write(f"Hasil mentah = {raw:.4f} kcal")
-        st.caption("Demo akademik · Estimasi berubah otomatis saat input diubah. Kombinasi input yang jarang muncul dapat menghasilkan estimasi kurang andal.")
+        st.caption("Estimasi berubah otomatis saat input diubah. Kombinasi input yang jarang muncul dapat menghasilkan estimasi kurang andal.")
     with report:
         st.subheader(f"Model A · {total:,} sesi uji")
         cols = st.columns(3)
